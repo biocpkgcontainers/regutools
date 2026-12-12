@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 [![BioC status](http://www.bioconductor.org/shields/build/release/bioc/regutools.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/regutools)
 [![BioC dev status](http://www.bioconductor.org/shields/build/devel/bioc/regutools.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/regutools)
 [![R-universe checks](https://bioc.r-universe.dev/regutools/badges/checks)](https://bioc.r-universe.dev/regutools)
-[![Codecov test coverage](https://codecov.io/gh/ComunidadBioInfo/regutools/branch/devel/graph/badge.svg)](https://codecov.io/gh/ComunidadBioInfo/regutools?branch=devel)
+[![Codecov test coverage](https://codecov.io/gh/ComunidadBioInfo/regutools/graph/badge.svg)](https://codecov.io/gh/ComunidadBioInfo/regutools?branch=devel)
 [![R build status](https://github.com/ComunidadBioInfo/regutools/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/ComunidadBioInfo/regutools/actions/workflows/check-bioc.yml)
 [![r-universe](https://github.com/ComunidadBioInfo/regutools/actions/workflows/r-universe.yml/badge.svg)](https://github.com/ComunidadBioInfo/regutools/actions/workflows/r-universe.yml)
 [![Support site activity, last 6 months: tagged questions/avg. answers per question/avg. comments per question/accepted answers, or 0 if no tagged posts.](http://www.bioconductor.org/shields/posts/regutools.svg)](https://support.bioconductor.org/tag/regutools)
