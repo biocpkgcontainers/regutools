@@ -61,8 +61,9 @@ Suggests:
     sessioninfo,
     testthat (>= 2.1.0),
     covr
-URL: https://github.com/ComunidadBioInfo/regutools
-BugReports: https://support.bioconductor.org/t/regutools
+URL: https://github.com/ComunidadBioInfo/regutools,
+    https://comunidadbioinfo.github.io/regutools/
+BugReports: https://support.bioconductor.org/tag/regutools
 biocViews: GeneRegulation, GeneExpression, SystemsBiology, 
           Network,NetworkInference,Visualization, Transcription
 Roxygen: list(markdown = TRUE)

@@ -14,7 +14,7 @@ RegulonDB has collected, harmonized and centralized data from hundreds of experi
 Useful links:
 \itemize{
   \item \url{https://github.com/ComunidadBioInfo/regutools}
-  \item Report bugs at \url{https://support.bioconductor.org/t/regutools}
+  \item Report bugs at \url{https://support.bioconductor.org/tag/regutools}
 }
 
 }
