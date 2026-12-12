@@ -109,7 +109,7 @@ test_that("Function get dataset works as expected", {
                 output_format = "DNAStringSet"
             )
         ),
-        "Not enough information to convert to a Biostrings object.\nPlease add the following column to the regulondb_result object: \n\tpromoter_sequence\n"
+        "Not enough information to convert to a Biostrings"
     )
 
     expect_error(
@@ -149,7 +149,7 @@ test_that("Function get dataset works as expected", {
             attributes = query,
             filters = list(name = c("thisisnotagene"))
         ),
-        "Parameter 'attributes' must be a vector"
+        "must be a vector"
     )
     expect_error(
         get_dataset(
@@ -157,7 +157,7 @@ test_that("Function get dataset works as expected", {
             attributes = c("posleft", "posright", "name", "strand"),
             filters = list(name = c("thisisnotagene"))
         ),
-        "Non dataset provided"
+        "No .*dataset.* provided"
     )
     expect_error(
         get_dataset(
@@ -166,7 +166,7 @@ test_that("Function get dataset works as expected", {
             attributes = c("posleft", "posright", "name", "strand"),
             filters = list(name = c("thisisnotagene"))
         ),
-        "Invalid dataset. See valid datasets in list_datasets()"
+        "Invalid .*dataset.*: \"GENe\""
     )
     expect_error(get_dataset(
         regdb,
@@ -182,7 +182,7 @@ test_that("Function get dataset works as expected", {
             filters = list(name = c("araC")),
             partialmatch = "names"
         ),
-        "Partialmatch \"names\" do not exist"
+        "attribute \"names\" does not exist"
     )
 
     expect_error(
@@ -193,6 +193,6 @@ test_that("Function get dataset works as expected", {
             filters = list(name = c("araC")),
             partialmatch = "posleft"
         ),
-        "Partialmatch \"posleft\" not defined in 'filters'"
+        "attribute \"posleft\" is not defined in"
     )
 })

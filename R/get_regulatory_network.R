@@ -60,9 +60,11 @@ get_regulatory_network <-
     ) {
         # Check type parameter
         if (!type %in% c("GENE-GENE", "TF-GENE", "TF-TF")) {
-            stop("Parameter 'type' must be TF-GENE, TF-TF, or GENE-GENE.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Parameter {.arg type} must be {.val TF-GENE}, {.val TF-TF},
+                or {.val GENE-GENE}.",
+                "x" = "You supplied {.val {type}}."
+            ))
         }
 
         # Get Network
@@ -95,16 +97,16 @@ get_regulatory_network <-
 
         if (cytograph) {
             # CytoScape connection
+            call <- rlang::current_env()
             tryCatch(
                 cytoscapePing(),
                 error = function(e) {
-                    stop(
-                        paste(
-                            "To use integration with Cytoscape,",
-                            "please launch Cytoscape before running",
-                            "get_regulatory_network()"
-                        ),
-                        call. = FALSE
+                    cli::cli_abort(
+                        "To use integration with Cytoscape, please launch
+                        Cytoscape before running
+                        {.fn get_regulatory_network}.",
+                        parent = e,
+                        call = call
                     )
                 }
             )

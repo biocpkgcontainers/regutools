@@ -61,11 +61,11 @@ build_condition <-
                     names(filters) %in% list_attributes(regulondb, dataset)
                 non.existing.attrs <-
                     names(filters)[!non.existing.attrs.index]
-                stop("Attribute(s) ",
-                    non.existing.attrs,
-                    " do not exist.",
-                    call. = FALSE
-                )
+                cli::cli_abort(c(
+                    "Attribute{?s} {.val {non.existing.attrs}} {?does/do} not
+                    exist.",
+                    "i" = "See valid attributes with {.fn list_attributes}."
+                ))
             }
             if (!is.null(interval)) {
                 if (!all(interval %in% names(filters))) {
@@ -73,15 +73,9 @@ build_condition <-
                         !(interval %in% names(filters))
                     non.existing.interv <-
                         (interval[non.existing.interv.index])
-                    stop(
-                        "Intervals ",
-                        paste0(
-                            '"',
-                            paste(non.existing.interv, collapse = ", "),
-                            '"'
-                        ),
-                        " do not exist in the filters you provided",
-                        call. = FALSE
+                    cli::cli_abort(
+                        "Interval{?s} {.val {non.existing.interv}} {?does/do}
+                        not exist in the {.arg filters} you provided."
                     )
                 }
 
@@ -121,6 +115,9 @@ build_condition <-
                 return(conditions_nonintervals)
             }
         } else {
-            stop("The argument filters is not a list", call. = FALSE)
+            cli::cli_abort(c(
+                "The argument {.arg filters} is not a list.",
+                "x" = "You supplied {.obj_type_friendly {filters}}."
+            ))
         }
     }

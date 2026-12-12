@@ -1,6 +1,6 @@
 Package: regutools
 Title: regutools: an R package for data extraction from RegulonDB
-Version: 1.27.1
+Version: 1.27.2
 Date: 2026-12-12
 Authors@R: c(
     person ("Joselyn", "Chavez", email =  "joselynchavezf@gmail.com",
@@ -47,7 +47,9 @@ Imports:
     RCy3,
     RSQLite,
     S4Vectors,
+    cli (>= 3.6.0),
     methods,
+    rlang (>= 1.0.0),
     stats,
     utils,
     BiocFileCache

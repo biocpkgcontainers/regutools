@@ -32,7 +32,11 @@ get_binding_sites <- function(
     ## For a BiocCheck NOTE
     left <- right <- NULL
     if (!output_format %in% c("GRanges", "Biostrings")) {
-        stop("The parameter 'output_format' must be either 'GRanges' or 'Biostrings'")
+        cli::cli_abort(c(
+            "The parameter {.arg output_format} must be either {.val GRanges}
+            or {.val Biostrings}.",
+            "x" = "You supplied {.val {output_format}}."
+        ))
     }
     stopifnot(validObject(regulondb))
     tfbs_raw <- get_dataset(

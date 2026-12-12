@@ -32,7 +32,7 @@
 
 list_attributes <- function(regulondb, dataset) {
     if (missing(dataset)) {
-        stop("Parameter 'dataset' is missing, please specify\n")
+        cli::cli_abort("Parameter {.arg dataset} is missing, please specify it.")
     }
     stopifnot(validObject(regulondb))
     dbListFields(regulondb, dataset)

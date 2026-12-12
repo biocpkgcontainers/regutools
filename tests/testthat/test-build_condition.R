@@ -55,7 +55,7 @@ test_that("Test that the logical conditions its made as expected", {
             interval = "posright",
             partialmatch = NULL
         ),
-        "Only the first two values of interval will be considered."
+        "Only the first two values of"
     )
 
     # Having only one value
@@ -68,7 +68,7 @@ test_that("Test that the logical conditions its made as expected", {
             interval = "posright",
             partialmatch = NULL
         ),
-        "Two values in the interval filter are required. "
+        "Two values in the .*interval.* filter are required"
     )
 
     # Diferent operators
@@ -139,6 +139,6 @@ test_that("Test that the logical conditions its made as expected", {
             interval = "posrigh",
             partialmatch = NULL
         ),
-        "The argument filters is not a list"
+        "is not a list"
     )
 })

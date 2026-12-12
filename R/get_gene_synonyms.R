@@ -42,31 +42,35 @@ get_gene_synonyms <-
         stopifnot(validObject(regulondb))
 
         if (length(from) > 1) {
-            stop("'from' should be only one of name, bnumber or GI.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg from} should be only one of {.val id}, {.val name},
+                {.val bnumber}, or {.val gi}.",
+                "x" = "You supplied {length(from)} values."
+            ))
         }
 
         if (!is(genes, "character")) {
-            stop("'genes' should be a character vector of gene identifiers.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg genes} should be a character vector of gene
+                identifiers.",
+                "x" = "You supplied {.obj_type_friendly {genes}}."
+            ))
         }
 
         if (!all(to %in% c("id", "name", "bnumber", "gi"))) {
-            stop(
-                paste(
-                    "'to' should be a character vector with one or more",
-                    "of name, bnumber or GI."
-                ),
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg to} should be a character vector with one or more of
+                {.val id}, {.val name}, {.val bnumber}, or {.val gi}.",
+                "x" = "You supplied {.val {to}}."
+            ))
         }
 
         if (!from %in% c("id", "name", "bnumber", "gi")) {
-            stop("'from' should be one or more of name, bnumber or GI.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg from} should be one of {.val id}, {.val name},
+                {.val bnumber}, or {.val gi}.",
+                "x" = "You supplied {.val {from}}."
+            ))
         }
 
         gene_filter <- list(genes)

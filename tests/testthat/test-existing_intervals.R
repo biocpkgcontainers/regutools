@@ -60,7 +60,7 @@ test_that("existing_intervals returns an expected value", {
             interval = "posright",
             partialmatch = NULL
         ),
-        "Only the first two values of interval will be considered."
+        "Only the first two values of"
     )
 
     # Having only one value
@@ -73,6 +73,6 @@ test_that("existing_intervals returns an expected value", {
             interval = "posright",
             partialmatch = NULL
         ),
-        "Two values in the interval filter are required. "
+        "Two values in the .*interval.* filter are required"
     )
 })

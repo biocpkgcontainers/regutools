@@ -1,3 +1,12 @@
+# regutools 1.27.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `regutools` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. Several error messages
+now also show the invalid value you supplied.
+
 # regutools 1.27.1
 
 MINOR IMPROVEMENTS

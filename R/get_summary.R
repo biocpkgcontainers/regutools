@@ -62,14 +62,12 @@ get_regulatory_summary <- function(regulondb, gene_regulators) {
     if (is(regulation, "character")) {
         regulation <- get_gene_regulators(regulondb, genes = regulation)
     } else if (!is(regulation, "regulondb_result")) {
-        stop(
-            paste(
-                "The parameter gene_regulators must be a regulondb_result",
-                "object resulting from a call to get_gene_regulators",
-                "or a vector of genes."
-            ),
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "{.arg gene_regulators} must be a {.cls regulondb_result} object
+            resulting from a call to {.fn get_gene_regulators} or a vector of
+            genes.",
+            "x" = "You supplied {.obj_type_friendly {gene_regulators}}."
+        ))
     }
 
     # Conver onerow to multirow

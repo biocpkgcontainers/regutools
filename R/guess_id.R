@@ -34,14 +34,16 @@ guess_id <- function(gene, regulondb) {
     stopifnot(validObject(regulondb))
 
     if (!is(gene, "character")) {
-        stop("'genes' should be a character vector of gene identifiers.",
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "{.arg gene} should be a character vector of gene identifiers.",
+            "x" = "You supplied {.obj_type_friendly {gene}}."
+        ))
     }
     if (length(gene) > 1) {
-        stop("'genes' should be a character vector of length one",
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "{.arg gene} should be a character vector of length one.",
+            "x" = "You supplied {length(gene)} values."
+        ))
     }
 
     gene_id_type <- "name"

@@ -64,16 +64,11 @@ get_dna_objects <-
         if (!all(elements %in% valid_elements)) {
             non.valid.elements.index <- elements %in% valid_elements
             non.valid.elements <- elements[!non.valid.elements.index]
-            stop(
-                "Element(s) ",
-                paste0('"', paste(non.valid.elements, collapse = ", "), '"'),
-                paste(
-                    " are not valid. Please provide any or all of these",
-                    "valid elements: "
-                ),
-                paste0('"', paste(valid_elements, collapse = ", "), '"'),
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Element{?s} {.val {non.valid.elements}} {?is/are} not valid.",
+                "i" = "Please provide any or all of these valid elements:
+                {.val {valid_elements}}."
+            ))
         }
         # search for dna_objects ("-10 promoter box", -35 promoter box", "gene",
         # "promoter", "Regulatory Interaction","sRNA interaction","terminator")

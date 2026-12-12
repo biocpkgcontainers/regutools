@@ -53,21 +53,26 @@ get_gene_regulators <-
         ##        if (!class(genes) %in% c("vector", "list", "character")) {
         if (!(is(genes, "vector") | is(genes, "list") | is(genes, "character")
         )) {
-            stop("Parameter 'genes' must be a character vector or list.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Parameter {.arg genes} must be a character vector or list.",
+                "x" = "You supplied {.obj_type_friendly {genes}}."
+            ))
         }
         # Check format parameter
         if (!format %in% c("multirow", "onerow", "table")) {
-            stop("Parameter 'format' must be multirow, onerow, or table.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Parameter {.arg format} must be {.val multirow},
+                {.val onerow}, or {.val table}.",
+                "x" = "You supplied {.val {format}}."
+            ))
         }
         # Check output.type
         if (!output.type %in% c("TF", "GENE")) {
-            stop("Parameter 'output.type' must be either 'TF' or 'GENE'",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Parameter {.arg output.type} must be either {.val TF} or
+                {.val GENE}.",
+                "x" = "You supplied {.val {output.type}}."
+            ))
         }
 
         # Convert GIs to gene names

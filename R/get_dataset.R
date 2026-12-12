@@ -80,28 +80,31 @@ get_dataset <-
             "DNAStringSet",
             "BStringSet"
         )) {
-            stop(
-                paste(
-                    "Output format must be one of the following:",
-                    "regulondb_result, GRanges, DNAStringSet or BStringSet"
-                ),
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg output_format} must be one of the following:
+                {.val regulondb_result}, {.val GRanges}, {.val DNAStringSet},
+                or {.val BStringSet}.",
+                "x" = "You supplied {.val {output_format}}."
+            ))
         }
 
         # Validate if attributes is a vector
         if (!is.null(attributes) & (!is.vector(attributes))) {
-            stop("Parameter 'attributes' must be a vector", call. = FALSE)
+            cli::cli_abort(c(
+                "Parameter {.arg attributes} must be a vector.",
+                "x" = "You supplied {.obj_type_friendly {attributes}}."
+            ))
         }
 
         # Validate dataset
         if (is.null(dataset)) {
-            stop("Non dataset provided", call. = FALSE)
+            cli::cli_abort("No {.arg dataset} provided.")
         }
         if (!all(dataset %in% list_datasets(regulondb))) {
-            stop("Invalid dataset. See valid datasets in list_datasets()",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Invalid {.arg dataset}: {.val {dataset}}.",
+                "i" = "See valid datasets with {.fn list_datasets}."
+            ))
         }
 
         # Validate attributes
@@ -110,12 +113,11 @@ get_dataset <-
                 attributes %in% list_attributes(regulondb, dataset)
             non.existing.attrs <-
                 attributes[!non.existing.attrs.index]
-            stop(
-                "Attribute(s) ",
-                paste0('"', paste(non.existing.attrs, collapse = ", "), '"'),
-                " do not exist. See valid attributes in list_attributes()",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "Attribute{?s} {.val {non.existing.attrs}} {?does/do} not
+                exist.",
+                "i" = "See valid attributes with {.fn list_attributes}."
+            ))
         }
 
         # Validate partialmatch
@@ -125,21 +127,20 @@ get_dataset <-
                 partialmatch %in% list_attributes(regulondb, dataset)
             non.existing.attrs <-
                 partialmatch[!non.existing.attrs.index]
-            stop("Partialmatch ",
-                paste0('"', paste(non.existing.attrs, collapse = ", "), '"'),
-                " do not exist.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg partialmatch} attribute{?s} {.val {non.existing.attrs}}
+                {?does/do} not exist.",
+                "i" = "See valid attributes with {.fn list_attributes}."
+            ))
         }
 
         if (!all(partialmatch %in% names(filters))) {
             non.existing.attrs.index <- partialmatch %in% names(filters)
             non.existing.attrs <-
                 partialmatch[!non.existing.attrs.index]
-            stop("Partialmatch ",
-                paste0('"', paste(non.existing.attrs, collapse = ", "), '"'),
-                " not defined in 'filters' ",
-                call. = FALSE
+            cli::cli_abort(
+                "{.arg partialmatch} attribute{?s} {.val {non.existing.attrs}}
+                {?is/are} not defined in {.arg filters}."
             )
         }
 
@@ -198,7 +199,7 @@ get_dataset <-
 
         # Check if results exist
         if (!nrow(result)) {
-            warning("Your query returned no results.")
+            cli::cli_warn("Your query returned no results.")
         }
 
         result <- new(
@@ -246,7 +247,10 @@ get_dataset <-
 #' convert_to_granges(get_dataset(e_coli_regulondb, dataset = "GENE"))
 convert_to_granges <- function(regulondb_result) {
     if (!is(regulondb_result, "regulondb_result")) {
-        stop("The input is not a 'regulondb_result' object.")
+        cli::cli_abort(c(
+            "The input is not a {.cls regulondb_result} object.",
+            "x" = "You supplied {.obj_type_friendly {regulondb_result}}."
+        ))
     }
     dataset <- regulondb_result@dataset
     if (dataset %in% c("GENE", "DNA_OBJECTS")) {
@@ -256,14 +260,9 @@ convert_to_granges <- function(regulondb_result) {
         posLeft <- "regulationposleft"
         posRight <- "regulationposright"
     } else {
-        stop(
-            sprintf(
-                paste(
-                    "Can not coerse 'regulondb_result' from dataset %s",
-                    "into a GRanges object\n"
-                ),
-                dataset
-            )
+        cli::cli_abort(
+            "Can not coerce {.arg regulondb_result} from dataset {.val {dataset}}
+            into a {.cls GRanges} object."
         )
     }
     if (all(c(posLeft, posRight) %in% names(regulondb_result))) {
@@ -294,24 +293,18 @@ convert_to_granges <- function(regulondb_result) {
             DataFrame(regulondb_result[keep, !colnames(regulondb_result) %in%
                 c(posLeft, posRight, "strand"), drop = FALSE])
         if (sum(!keep) > 0) {
-            warning(sprintf(
-                "Dropped %s entries where genomic coordinates were NAs",
-                sum(!keep)
-            ))
+            cli::cli_warn(
+                "Dropped {sum(!keep)} entries where genomic coordinates were
+                NAs."
+            )
         }
         grdata
     } else {
-        stop(
-            sprintf(
-                paste(
-                    "Not enough information to convert into a GRanges",
-                    "object. Please make sure that the input the following",
-                    "columns: \n\t%s"
-                ),
-                paste(c(posLeft, posRight), collapse = "\n\t")
-            ),
-            call. = FALSE
-        )
+        cli::cli_abort(c(
+            "Not enough information to convert into a {.cls GRanges} object.",
+            "i" = "Please make sure that the input has the following columns:
+            {.field {c(posLeft, posRight)}}."
+        ))
     }
     metadata(grdata) <- c(
         metadata(grdata),
@@ -351,10 +344,16 @@ convert_to_granges <- function(regulondb_result) {
 convert_to_biostrings <-
     function(regulondb_result, seq_type = "DNA") {
         if (!is(regulondb_result, "regulondb_result")) {
-            stop("The input is not a 'regulondb_result' object.")
+            cli::cli_abort(c(
+                "The input is not a {.cls regulondb_result} object.",
+                "x" = "You supplied {.obj_type_friendly {regulondb_result}}."
+            ))
         }
         if (!seq_type %in% c("DNA", "product")) {
-            stop("'seq_type' must be either 'DNA' or 'product'")
+            cli::cli_abort(c(
+                "{.arg seq_type} must be either {.val DNA} or {.val product}.",
+                "x" = "You supplied {.val {seq_type}}."
+            ))
         }
         dataset <- regulondb_result@dataset
         if (dataset == "GENE") {
@@ -369,27 +368,18 @@ convert_to_biostrings <-
             func <- Biostrings::DNAStringSet
             col_name <- "promoter_sequence"
         } else {
-            stop(
-                sprintf(
-                    paste(
-                        "Can not coerse 'regulondb_result' from dataset %s",
-                        "into a Biostrings object\n"
-                    ),
-                    dataset
-                )
+            cli::cli_abort(
+                "Can not coerce {.arg regulondb_result} from dataset
+                {.val {dataset}} into a {.pkg Biostrings} object."
             )
         }
         if (!col_name %in% colnames(regulondb_result)) {
-            stop(
-                sprintf(
-                    paste(
-                        "Not enough information to convert to a Biostrings",
-                        "object.\nPlease add the following column to the",
-                        "regulondb_result object: \n\t%s\n"
-                    ),
-                    col_name
-                )
-            )
+            cli::cli_abort(c(
+                "Not enough information to convert to a {.pkg Biostrings}
+                object.",
+                "i" = "Please add the following column to the
+                {.arg regulondb_result} object: {.field {col_name}}."
+            ))
         }
         seq_character <-
             gsub("\\*$", "", regulondb_result[[col_name]])
@@ -399,10 +389,9 @@ convert_to_biostrings <-
             regulondb_result[which(keep), !colnames(regulondb_result) %in%
                 col_name, drop = FALSE]
         if (sum(!keep)) {
-            warning(sprintf(
-                "Dropped %s entries where sequence data were NAs",
-                sum(!keep)
-            ))
+            cli::cli_warn(
+                "Dropped {sum(!keep)} entries where sequence data were NAs."
+            )
         }
         metadata(rs) <- c(
             metadata(rs),

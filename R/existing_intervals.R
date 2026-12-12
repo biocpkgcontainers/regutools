@@ -35,15 +35,21 @@ existing_intervals <-
 
         # Check that interval's value is a pair
         # If they are more than two, then drop the remaining
+        ## Name existing_intervals() in the errors instead of the anonymous
+        ## function used by lapply()
+        call <- rlang::current_env()
         existing.interv <- lapply(existing.interv, function(x) {
             if (length(x) > 2) {
-                warning("Only the first two values of interval will be considered.",
-                    call. = FALSE
+                cli::cli_warn(
+                    "Only the first two values of {.arg interval} will be
+                    considered.",
+                    call = call
                 )
                 x[seq_len(2L)]
             } else if (length(x) == 1) {
-                stop("Two values in the interval filter are required. ",
-                    call. = FALSE
+                cli::cli_abort(
+                    "Two values in the {.arg interval} filter are required.",
+                    call = call
                 )
             } else {
                 x
